@@ -28,6 +28,8 @@ jobs:
           cp app/src/main/assets/index.html site/index.html
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Cargar página
         uses: actions/upload-pages-artifact@v3
         with:
