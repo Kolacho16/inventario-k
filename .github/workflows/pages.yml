@@ -1,0 +1,37 @@
+name: Publicar Inventario K en web
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/src/main/assets/index.html"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Preparar página
+        run: |
+          mkdir -p site
+          cp app/src/main/assets/index.html site/index.html
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Cargar página
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
